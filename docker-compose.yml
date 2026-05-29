@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: ip-lookup-service
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the sqlite DB so data persists between container restarts
+      - ./ip_lookup.db:/app/ip_lookup.db
+    restart: unless-stopped
